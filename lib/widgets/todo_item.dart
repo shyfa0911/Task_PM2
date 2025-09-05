@@ -10,7 +10,7 @@ class TodoItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cardColor = todo.isDone ? Colors.blue[900] : Colors.blue[50];
+    final cardColor = todo.isDone ? Colors.blue[50] : Colors.blue[200];
 
     return Card(
       color: cardColor,
@@ -18,7 +18,7 @@ class TodoItem extends StatelessWidget {
       child: ListTile(
         leading: Checkbox(
           value: todo.isDone,
-          activeColor: Colors.blue[300],
+          activeColor: Colors.blue[700],
           onChanged: (_) {
             context.read<TodoProvider>().toggleDone(todo.id);
           },
@@ -28,7 +28,7 @@ class TodoItem extends StatelessWidget {
           style: TextStyle(
             fontSize: 18,
             decoration: todo.isDone ? TextDecoration.lineThrough : null,
-            color: todo.isDone ? Colors.white : Colors.black,
+            color: todo.isDone ? Colors.grey : Colors.blue[900],
           ),
         ),
         subtitle: Text(
@@ -36,7 +36,7 @@ class TodoItem extends StatelessWidget {
           style: const TextStyle(fontSize: 12, color: Colors.grey),
         ),
         trailing: IconButton(
-          icon: const Icon(Icons.delete, color: Colors.blueAccent),
+          icon: const Icon(Icons.delete, color: Colors.redAccent),
           onPressed: () {
             showDialog(
               context: context,

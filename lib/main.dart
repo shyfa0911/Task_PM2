@@ -20,11 +20,16 @@ class MyApp extends StatelessWidget {
           primarySwatch: Colors.blue,
           scaffoldBackgroundColor: Colors.blue[50],
           appBarTheme: AppBarTheme(
-            backgroundColor: Colors.blue[200],
+            backgroundColor: Colors.blue[900],
             foregroundColor: Colors.white,
           ),
           floatingActionButtonTheme: FloatingActionButtonThemeData(
-            backgroundColor: Colors.blue[200],
+            backgroundColor: Colors.blue[900],
+          ),
+          elevatedButtonTheme: ElevatedButtonThemeData(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blue[900],
+            ),
           ),
         ),
         home: const HomePage(),

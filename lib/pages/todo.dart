@@ -10,6 +10,7 @@ class AddTodoPage extends StatefulWidget {
 }
 
 class _AddTodoPageState extends State<AddTodoPage> {
+  final navyBlue = Colors.blue[900];
   final _formKey = GlobalKey<FormState>();
   String _title = '';
 
@@ -23,9 +24,11 @@ class _AddTodoPageState extends State<AddTodoPage> {
 
   @override
   Widget build(BuildContext context) {
+    final navyBlue = Colors.blue[900];
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Buat Catatan Baru'),
+        title: const Text('Tambah Catatan Baru'),
         backgroundColor: Colors.blue[200],
       ),
       body: Padding(
@@ -35,16 +38,22 @@ class _AddTodoPageState extends State<AddTodoPage> {
           child: Column(
             children: [
               TextFormField(
-                decoration: const InputDecoration(
-                  labelText: 'Tulis Catatan',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  labelText: 'Judul Catatan',
+                  labelStyle: TextStyle(color: navyBlue),
+                  enabledBorder: OutlineInputBorder(),
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: navyBlue!),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                 ),
+                style: TextStyle(color: navyBlue),
                 onSaved: (value) {
                   _title = value!.trim();
                 },
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Catatan tidak boleh kosong';
+                    return 'Judul tidak boleh kosong';
                   }
                   return null;
                 },
@@ -52,10 +61,12 @@ class _AddTodoPageState extends State<AddTodoPage> {
               const SizedBox(height: 20),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue[200],
+                  backgroundColor: Colors.blue[100],
                 ),
                 onPressed: _submit,
-                child: const Text ('Simpan'),
+                child: Text('Simpan',
+                style: TextStyle (color: navyBlue),
+                ),
               ),
             ],
           ),

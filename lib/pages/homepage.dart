@@ -16,12 +16,13 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final navyBlue = Colors.blue[900];
     final todoProvider = context.watch<TodoProvider>();
     final filteredTodos = todoProvider.searchTodos(_searchQuery);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Catatan'),
+        title: const Text('Todo App'),
         backgroundColor: Colors.blue[200],
       ),
       body: Column(
@@ -34,6 +35,10 @@ class _HomePageState extends State<HomePage> {
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: navyBlue!),
                 ),
                 filled: true,
                 fillColor: Colors.blue[50],
@@ -49,7 +54,7 @@ class _HomePageState extends State<HomePage> {
             child: filteredTodos.isEmpty
                 ? const Center(
                     child: Text(
-                      'Tidak ada catatan',
+                      'Tidak ada catatan yang cocok',
                       style: TextStyle(fontSize: 18, color: Colors.grey),
                     ),
                   )
@@ -70,7 +75,9 @@ class _HomePageState extends State<HomePage> {
             MaterialPageRoute(builder: (_) => const AddTodoPage()),
           );
         },
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.add, 
+        color: Color(0xFF001F54),
+        ),
       ),
     );
   }
